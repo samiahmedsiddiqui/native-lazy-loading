@@ -1,5 +1,5 @@
 const nativeLazyLoading = require('native-lazy-loading');
-const html = `<img src="https://www.yasglobal.com/wp-content/themes/yasglobal/images-cus/logo.svg" alt="YAS Global Logo" title="YAS Global Logo" class="no-lazy"/>
+const html = `<img src="https://www.example.com/logo.svg" alt="Site Logo" title="Site Logo" class="no-lazy"/>
 <div class="white logos">
   <div class="container">
     <div class="testimonials">

@@ -1,6 +1,6 @@
 # native-lazy-loading
 
-[![NPM version][npm-image]][npm-url] [![Downloads][downloads-image]][npm-url] [![Build Status][travis-image]][travis-url] [![AppVeyor Build Status][appveyor-image]][appveyor-url] [![Open Issues][issues-image]][issues-url] [![License][license-image]][license-url]
+[![NPM version][npm-image]][npm-url] [![Downloads][downloads-image]][npm-url] [![Open Issues][issues-image]][issues-url] [![License][license-image]][license-url]
 
 Add the `loading` attribute to completely defer the loading of offscreen images and iframes that can be reached by scrolling:
 
@@ -15,9 +15,9 @@ Here are the supported values for the loading attribute:
 - `lazy`: Defer loading of the resource until it reaches a calculated distance from the viewport.
 - `eager`: Load the resource immediately, regardless of where it's located on the page.
 
-This feature introduced starting with Chrome 76. The `loading` attribute should not affect code that currently lazy-loads your assets in any way. It is important to continue to use a third-party library along with `loading="lazy"` is to provide a polyfill for browsers that do not yet support the attribute.
+All current major browsers support the `loading` attribute on images and iframes. It does not affect code that already lazy-loads your assets, so you can keep a third-party library such as lazysizes for older browsers that don't support it.
 
-If you are not using any third-party library so this plugin helps you to do that. This plugin replaces `src` with `data-src` to avoid an eager load in unsupported browsers. By default, it adds the `lazyload` class if you enable `compatibility`. You need to add the below-mentioned script before closing the `</body>` tag to use [lazysizes](https://github.com/aFarkas/lazysizes) in unsupported browsers. [Lazysizes](https://github.com/aFarkas/lazysizes) is a popular JavaScript lazy-loading library recommended by [web.dev](https://web.dev/).
+If you are not using a third-party library yet, this package helps you set one up. With `compatibility` turned on, it moves `src` to `data-src` and `srcset` to `data-srcset` (including the `<source>` tags of a `<picture>`), so older browsers don't load the files straight away. Images and iframes that end up with `loading="eager"` keep their `src`, because they should load straight away. By default, it adds the `lazyload` class if you enable `compatibility`. You need to add the below-mentioned script before closing the `</body>` tag to use [lazysizes](https://github.com/aFarkas/lazysizes) in unsupported browsers. [Lazysizes](https://github.com/aFarkas/lazysizes) is a popular JavaScript lazy-loading library recommended by [web.dev](https://web.dev/).
 
 #### `loading` attribute with `lazysizes`
 
@@ -33,7 +33,7 @@ If you are not using any third-party library so this plugin helps you to do that
   } else {
     // Dynamically import the LazySizes library
     const script = document.createElement('script');
-    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/lazysizes/4.1.8/lazysizes.min.js';
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.3.2/lazysizes.min.js';
     document.body.appendChild(script);
   }
 </script>
@@ -47,12 +47,14 @@ If you don't like to use the `loading` attribute and want to disable it so just
 <script>
   // Dynamically import the LazySizes library
   const script = document.createElement('script');
-  script.src = 'https://cdnjs.cloudflare.com/ajax/libs/lazysizes/4.1.8/lazysizes.min.js';
+  script.src = 'https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.3.2/lazysizes.min.js';
   document.body.appendChild(script);
 </script>
 ```
 
 ## Install
+
+Requires Node.js 20.19 or newer.
 
 Via `npm`
 ```bash
@@ -110,7 +112,7 @@ import nativeLazyLoading from 'native-lazy-loading';
 
 ```javascript
 const nativeLazyLoading = require('native-lazy-loading');
-var html = `<img src="https://www.yasglobal.com/wp-content/themes/yasglobal/images-cus/logo.svg" alt="YAS Global Logo" title="YAS Global Logo" class="no-lazy"/>
+var html = `<img src="https://www.example.com/logo.svg" alt="Site Logo" title="Site Logo" class="no-lazy"/>
 <div class="white logos">
   <div class="container">
     <div class="testimonials">
@@ -153,7 +155,7 @@ console.log(html);
 
 ```javascript
 const nativeLazyLoading = require('native-lazy-loading');
-var html = `<img src="https://www.yasglobal.com/wp-content/themes/yasglobal/images-cus/logo.svg" alt="YAS Global Logo" title="YAS Global Logo" class="no-lazy"/>
+var html = `<img src="https://www.example.com/logo.svg" alt="Site Logo" title="Site Logo" class="no-lazy"/>
 <div class="white logos">
   <div class="container">
     <div class="testimonials">
@@ -200,7 +202,7 @@ console.log(html);
 
 ```javascript
 const nativeLazyLoading = require('native-lazy-loading');
-var html = `<img src="https://www.yasglobal.com/wp-content/themes/yasglobal/images-cus/logo.svg" alt="YAS Global Logo" title="YAS Global Logo" class="no-lazy"/>
+var html = `<img src="https://www.example.com/logo.svg" alt="Site Logo" title="Site Logo" class="no-lazy"/>
 <div class="white logos">
   <div class="container">
     <div class="testimonials">
@@ -248,7 +250,7 @@ console.log(html);
 
 ```javascript
 const nativeLazyLoading = require('native-lazy-loading');
-var html = `<img src="https://www.yasglobal.com/wp-content/themes/yasglobal/images-cus/logo.svg" alt="YAS Global Logo" title="YAS Global Logo" class="no-lazy"/>
+var html = `<img src="https://www.example.com/logo.svg" alt="Site Logo" title="Site Logo" class="no-lazy"/>
 <div class="white logos">
   <div class="container">
     <div class="testimonials">
@@ -291,7 +293,7 @@ console.log(html);
 
 ```javascript
 const nativeLazyLoading = require('native-lazy-loading');
-var html = `<img src="https://www.yasglobal.com/wp-content/themes/yasglobal/images-cus/logo.svg" alt="YAS Global Logo" title="YAS Global Logo" class="no-lazy"/>
+var html = `<img src="https://www.example.com/logo.svg" alt="Site Logo" title="Site Logo" class="no-lazy"/>
 <div class="white logos">
   <div class="container">
     <div class="testimonials">
@@ -336,7 +338,7 @@ console.log(html);
 
 ```javascript
 const nativeLazyLoading = require('native-lazy-loading');
-var html = `<img src="https://www.yasglobal.com/wp-content/themes/yasglobal/images-cus/logo.svg" alt="YAS Global Logo" title="YAS Global Logo" class="no-lazy"/>
+var html = `<img src="https://www.example.com/logo.svg" alt="Site Logo" title="Site Logo" class="no-lazy"/>
 <div class="white logos">
   <div class="container">
     <div class="testimonials">
@@ -386,7 +388,7 @@ console.log(html);
 
 ```javascript
 const nativeLazyLoading = require('native-lazy-loading');
-var html = `<img src="https://www.yasglobal.com/wp-content/themes/yasglobal/images-cus/logo.svg" alt="YAS Global Logo" title="YAS Global Logo" class="no-lazy"/>
+var html = `<img src="https://www.example.com/logo.svg" alt="Site Logo" title="Site Logo" class="no-lazy"/>
 <div class="white logos">
   <div class="container">
     <div class="testimonials">
@@ -434,7 +436,7 @@ console.log(html);
 
 ## Return
 
-HTML with adding `loading` attribute on image and iFrame tags. Also, change `src` with `data-src` if `compatibility` set to `true` and apply the `lazysizes` class for unsupported browsers, if you like to apply a separate class then you can define it in `library` object.
+The HTML, with the `loading` attribute added to image and iframe tags. If `compatibility` is `true`, `src` is also moved to `data-src` and `srcset` to `data-srcset`, and the `lazyload` class is added for older browsers (except on eager tags). To use a different class, set it in the `library` object.
 
 ## Tested
 
@@ -444,11 +446,7 @@ This package is tested with the `Node.js` and `React` Application.
 [npm-url]: https://www.npmjs.com/package/native-lazy-loading
 [downloads-image]: https://img.shields.io/npm/dt/native-lazy-loading.svg
 
-[travis-image]: https://app.travis-ci.com/samiahmedsiddiqui/native-lazy-loading.svg?branch=main
-[travis-url]: https://app.travis-ci.com/github/samiahmedsiddiqui/native-lazy-loading
 
-[appveyor-url]: https://ci.appveyor.com/project/samiahmedsiddiqui/native-lazy-loading
-[appveyor-image]: https://img.shields.io/appveyor/ci/samiahmedsiddiqui/native-lazy-loading.svg?label=appveyor
 
 [issues-image]: https://img.shields.io/github/issues/samiahmedsiddiqui/native-lazy-loading
 [issues-url]: https://github.com/samiahmedsiddiqui/native-lazy-loading/issues
