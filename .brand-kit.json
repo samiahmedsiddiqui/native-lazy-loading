@@ -1,0 +1,26 @@
+{
+	"name": "native-lazy-loading",
+	"platform": "npm",
+	"description": "Add the loading attribute to completely defer the loading of offscreen images and iframes.",
+	"tagline": "Add native lazy loading to images and iframes",
+	"author": {
+		"name": "TrunkCode",
+		"url": "https://www.trunkcode.com/"
+	},
+	"homepage": "https://www.trunkcode.com/products/native-lazy-loading/",
+	"topics": [
+		"npm-package",
+		"native",
+		"lazy-loading",
+		"native-lazy-loading",
+		"loading-attribute",
+		"lazyload",
+		"lazysizes",
+		"data-src",
+		"images",
+		"iframes",
+		"html",
+		"performance"
+	],
+	"license": "MIT"
+}
