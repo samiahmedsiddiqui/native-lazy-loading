@@ -44,7 +44,7 @@
   "homepage": "https://www.trunkcode.com/products/native-lazy-loading/",
   "runkitExampleFilename": "runkitExample.js",
   "dependencies": {
-    "posthtml-parser": "^0.13.2",
+    "posthtml-parser": "^1.0.0",
     "posthtml-render": "^3.0.0"
   },
   "devDependencies": {
