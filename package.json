@@ -1,6 +1,6 @@
 {
   "name": "native-lazy-loading",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Add the loading attribute to completely defer the loading of offscreen images and iframes.",
   "main": "index.js",
   "types": "types/index.d.ts",
@@ -13,43 +13,50 @@
   "scripts": {
     "build": "rm -f index.js && tsc",
     "lint": "eslint .",
-    "lint:js": "eslint . --ext .js",
-    "lint:ts": "eslint . --ext .ts",
-    "test": "npm run test:eager && npm run test:lazy",
-    "test:eager": "mocha test/eager.js",
-    "test:lazy": "mocha test/lazy.js"
+    "test": "node --test test/eager.js test/lazy.js test/compatibility.js && tsd",
+    "test:tsd": "tsd"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/samiahmedsiddiqui/native-lazy-loading.git"
+    "url": "git+https://github.com/samiahmedsiddiqui/native-lazy-loading.git"
   },
   "keywords": [
     "native",
     "lazy-loading",
     "native-lazy-loading",
-    "lazysizes",
-    "web.dev",
+    "loading-attribute",
     "lazyload",
-    "data-src"
+    "lazysizes",
+    "data-src",
+    "images",
+    "iframes",
+    "html",
+    "performance"
   ],
-  "author": "Sami Ahmed Siddiqui <sami.siddiqui@yasglobal.com> (https://www.yasglobal.com/)",
+  "author": {
+    "name": "TrunkCode",
+    "url": "https://www.trunkcode.com/"
+  },
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/samiahmedsiddiqui/native-lazy-loading/issues"
   },
-  "homepage": "https://github.com/samiahmedsiddiqui/native-lazy-loading#readme",
+  "homepage": "https://www.trunkcode.com/products/native-lazy-loading/",
   "runkitExampleFilename": "runkitExample.js",
   "dependencies": {
-    "posthtml-parser": "0.10.2",
-    "posthtml-render": "3.0.0"
+    "posthtml-parser": "^0.13.2",
+    "posthtml-render": "^3.0.0"
   },
   "devDependencies": {
-    "@types/node": "17.0.19",
-    "@typescript-eslint/eslint-plugin": "5.12.1",
-    "@typescript-eslint/parser": "5.12.1",
-    "eslint": "8.9.0",
-    "mocha": "9.2.1",
-    "tsd": "0.19.1",
-    "typescript": "4.5.5"
+    "@eslint/js": "10.0.1",
+    "@types/node": "20.19.43",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "tsd": "0.33.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.79.0"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
   }
 }

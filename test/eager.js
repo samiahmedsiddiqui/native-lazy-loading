@@ -1,11 +1,12 @@
 'use strict';
 
-const assert = require('assert');
+const assert = require('node:assert');
+const { describe, it } = require('node:test');
 const fs = require('fs');
 const path = require('path');
 const nativeLazyLoading = require('../index');
 
-const testHTML = `<img src="https://www.yasglobal.com/wp-content/themes/yasglobal/images-cus/logo.svg" alt="YAS Global Logo" title="YAS Global Logo" class="no-lazy"/>
+const testHTML = `<img src="https://www.example.com/logo.svg" alt="Site Logo" title="Site Logo" class="no-lazy"/>
 <div class="white logos">
   <div class="container">
     <div class="testimonials">
