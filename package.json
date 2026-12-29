@@ -45,7 +45,7 @@
   "runkitExampleFilename": "runkitExample.js",
   "dependencies": {
     "posthtml-parser": "^0.13.2",
-    "posthtml-render": "^3.0.0"
+    "posthtml-render": "^4.0.0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
